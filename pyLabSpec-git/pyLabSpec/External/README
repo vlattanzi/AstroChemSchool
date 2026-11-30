@@ -1,0 +1,14 @@
+This directory is used for linking to external packages that can
+be easily downloaded using the git-submodule package.
+
+Details can be found elsewhere, but a quick way to download/update
+these external packages is to run from the parent pyLabSpec
+directory the following command:
+>git submodule update --init --recursive
+
+And then, assuming the parent pyLabSpec directory can be found
+within your python path, importing these external libraries with
+a line such as follows (where <FOO> and <BAR> are the names of
+the external module and one of its submodules):
+from External import <FOO>
+from External.<FOO> import <BAR>

@@ -1,0 +1,11 @@
+*.pyc
+*.swp
+*~
+pyLabSpec.egg-info
+build
+dist
+data
+matlab
+.vscode
+.ipynb_checkpoints
+.idea

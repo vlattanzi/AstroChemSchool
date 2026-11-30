@@ -1,0 +1,84 @@
+#!dot
+digraph startup {
+	label="Basic Functionality"
+	
+	subgraph InOut{
+		label="Load / Exit";
+		start[shape="star", style=""];
+		end[shape="star", style=""];
+	}
+	subgraph cluster_UI{
+		label="User Interaction"
+		message[shape="parallelogram", style=""];
+		button_fxns[shape="parallelogram"];
+		keyboard_shortcuts[shape="parallelogram"];
+		{rank=same; button_fxns, keyboard_shortcuts}
+		input[shape="parallelogram", style=""];
+		{rankdir=TB; button_fxns, input}
+		gui_contents[shape="parallelogram"];
+		adv_settings[shape="parallelogram"];
+		connect_instruments[shape="parallelogram"];
+		{rank=same; gui_contents adv_settings connect_instruments}
+		{rankdir=TB; gui_contents if_valid}
+	}
+	subgraph cluster_internal{
+		label="Internal Processes/Loops"
+		internal_params[shape="folder"];
+		statuses[shape="folder"];
+		init_empty_containers;
+		timers[shape="box"];
+		timer_check_tab[shape="box"];
+		timer_check_connections[shape="box"];
+		timer_read_sensors[shape="box"];
+		{rank=same; timer_check_tab timer_check_connections timer_read_sensors}
+		{rankdir=TB; update_data update_plot}
+	}
+	subgraph cluster_scanloop{
+		label="Scan Loop"
+		rankdir=TB;
+		scan_loop;
+		set_freq;
+		freq_delay;
+		read_lockin;
+	}
+	subgraph logic{
+		if_valid[shape="diamond", style=""];
+		if_stop[shape="diamond", style=""];
+	}
+	
+	start -> SpecGUI__init__;
+	start -> input;
+	
+	SpecGUI__init__ ->{internal_params statuses init_empty_containers};
+	SpecGUI__init__ ->{button_fxns gui_contents keyboard_shortcuts}
+	SpecGUI__init__ -> timers;
+	
+	timers ->{timer_check_tab timer_check_connections timer_read_sensors}
+	
+	{button_fxns keyboard_shortcuts} -> input;
+	
+	timer_check_connections -> statuses;
+	input -> connect_instruments;
+	connect_instruments -> statuses;
+	
+	input -> adv_settings;
+	adv_settings -> internal_params;
+	
+	input -> gui_contents;
+	gui_contents -> if_valid;
+	
+	if_valid -> message[label="no"];
+	message -> input;
+	if_valid -> scan_loop[label="yes"];
+	
+	scan_loop -> set_freq;
+	set_freq -> freq_delay;
+	freq_delay -> read_lockin;
+	read_lockin -> update_data;
+	
+	update_data -> update_plot;
+	
+	read_lockin -> if_stop;
+	if_stop -> scan_loop[label="no"];
+	if_stop -> end[label="yes"];
+}

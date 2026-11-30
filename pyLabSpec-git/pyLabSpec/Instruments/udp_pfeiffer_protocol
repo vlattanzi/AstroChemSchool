@@ -1,0 +1,51 @@
+COMMUNICATION VIA PORT 7000 - UDP protocol
+
+SYNTAX
+
+1st byte address 02  
+2nd byte action ?? (00 = Read Parameter, 10 = Describe Parameter) or channel address (0 for controler?)
+
+3rd byte is datalength
+
+4th + 5th: command
+
+(6th -> last-1: data)
+
+last byte checksum (of all ascii codes modulo 256)
+
+
+COMMANDS
+
+00 06: Serial
+00 02: Mac address
+01 02: Network mask
+01 03: Gateway - Ip address
+01 01: Ip address
+
+unkown commands
+00 04:  ->   04
+00 05:  ->   02
+01 04:  ->   00
+
+
+EXAMPLES:
+
+- send: '\x02\x00\x06\x00\x06\x0e'
+receives Serial No.: '\x02\x00\x0e\x00\x0644991859\xc7'
+    44991859
+
+- send '\x02\x00\x06\x00\x02\x10'
+receives MAC - Address: '\x02\x00\x0c\x00\x02\x00\xa0\x41\x0a\x09\x76\x7a'
+         MAC - 00:a0:41:0a:09:76
+
+
+- send '\x02\x00\x06\x01\x02\x0b'
+receives Network Mask: '\x02\x00\0a\x01\x02\xff\xff\xff\x00\x0c'
+        Mask 255:255:255:0
+
+- send '\x02\x00\x06\x01\x03\x0c'
+receives Gateway: '\x02\x00\x0a\x01\x03\xac\x10\x1c\x01\xe9'
+        AC.10.1C.01  == 172.16.28.1
+
+
+

@@ -1,0 +1,3 @@
+[submodule "pyLabSpec/External/vamdclib"]
+	path = pyLabSpec/External/vamdclib
+	url = https://github.com/VAMDC/vamdclib.git

@@ -1,0 +1,82 @@
+#!dot
+digraph basicscan {
+	label="Batch Scans (CASAC)"
+
+	subgraph cluster_legend{
+		label="LEGEND"
+		rankdir=TB
+		threads [shape=Mrecord, style=filled, fillcolor=lightblue]
+		decision [shape=diamond, label="logical\ndecision"]
+		function [shape=box, label="namedFunction()", color=green]
+		process [label="general process"]
+	}
+	
+	subgraph InOut{
+		node[shape=star, style=filled]
+		start [fillcolor=green]
+		end [fillcolor=red]
+	}
+	subgraph cluster_startbatch{
+		label="self.batchStart()"
+		color=green
+		rankdir=TB
+		checkinstruments [shape=box, label="self.checkInstruments()", color=green]
+		checkinputs [label="loop all scans and\ncheck their inputs"]
+	}
+	subgraph cluster_batchloop{
+		label="self.batchRunLoop()"
+		color=green
+		rankdir=TB
+		batchloop [label="begin loop through\neach batch entry"]
+		if_batchfinished [shape=diamond, label="if batch scans\nare finished"]
+		setinputs [label="set inputs for\nnext scan"]
+	}
+	subgraph cluster_scanloop{
+		label="self.scanRunFreqLoop()"
+		color=green
+		rankdir=TB
+		scanloop [label="begin loop up/down\nfrequency list"]
+		if_stop [shape=diamond, label="if scan is\nstopped"]
+		setfreq [label="set current frequency"]
+		freqdelay [label="pause for step delay"]
+		readlockin [label="read from lockin"]
+		updatedata [shape=box, label="self.scanUpdateData()", color=green]
+		if_iterlimit [shape=diamond, label="if iteration\nlimit reached"]
+	}
+	subgraph logic{
+		node[shape=diamond]
+	}
+	subgraph functions{
+		node[shape=box, color=green]
+		updateplot [label="self.timerScanUpdatePlot()"]
+	}
+	subgraph threads{
+		node[shape=Mrecord, style=filled, fillcolor=lightblue]
+		threadbatchloop [label="{<f0> thread | <f1> name: self.batchLoopThread\ncallback: self.batchRunLoop()\ncontinuous: no}"]
+		threadupdateplot [label="{<f0> thread | <f1> name: self.timerScanUpdatePlot\ncallback: self.scanPlotUpdate()\ncontinuous: yes}"]
+	}
+	
+	start -> checkinstruments
+	start -> threadupdateplot
+	
+	checkinstruments -> checkinputs
+	checkinputs -> threadbatchloop
+	threadbatchloop -> batchloop
+	batchloop -> if_batchfinished
+	if_batchfinished -> setinputs [label="no"]
+	if_batchfinished -> end [label="yes"]
+	setinputs -> scanloop
+	
+	scanloop -> if_stop
+	if_stop -> setfreq [label="no"]
+	if_stop -> batchloop [label="yes"]
+	setfreq -> freqdelay
+	freqdelay -> readlockin
+	readlockin -> updatedata
+	updatedata -> if_iterlimit
+
+	if_iterlimit -> scanloop [label="no"]
+	if_iterlimit -> batchloop [label="yes"]
+	
+	threadupdateplot -> updateplot [label="every 50-500ms\n(based on length of scan)"]
+}

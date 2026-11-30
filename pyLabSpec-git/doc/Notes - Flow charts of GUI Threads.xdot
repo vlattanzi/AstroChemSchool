@@ -1,0 +1,33 @@
+#!dot
+digraph basicui {
+	label="Main UI Thread vs Signals/Slots vs Subthreads"
+	
+	subgraph InOut{
+		node[shape=star, style=filled]
+		mainui [label="Main\nUI", fillcolor=green]
+	}
+	subgraph functions{
+		node[shape=box, color=green]
+		function1 [label="namedFunction1()"]
+		function2 [label="namedFunction2()"]
+		function3 [label="namedFunctionThatIsASlot()"]
+	}
+	subgraph threads{
+		node[shape=Mrecord, style=filled, fillcolor=lightblue]
+		mainthread [label="main\nthread"]
+		subthread1 [label="subthread 1\n(repeating timer)"]
+		subthread2 [label="subthread 2\n(single-shot)"]
+	}
+
+	mainui -> mainthread
+
+	mainthread -> mainthread [label="loop over all\ninputs/actions/updates"]
+	mainthread -> subthread1
+	mainthread -> subthread2 [label="e.g. user invokes a secondary task"]
+
+	subthread1 -> function1 [label="every 50ms"]
+	function1 -> mainthread [style=dashed, label="signal1.emit()"]
+	mainthread -> function3 [style=dashed, label="invoked from signal1"]
+
+	subthread2 -> function2
+}

@@ -1,0 +1,10 @@
+# by default, ignores ALL python scripts
+*.py export-ignore
+
+# now just manually return specific desirables
+archive_the_package.py -export-ignore
+pyinstaller_build_prolinefitter.bat -export-ignore
+pyinstaller_build_qtfit.bat -export-ignore
+pyinstaller_qtfit.spec -export-ignore
+pyinstaller_to_nsis.nsi -export-ignore
+read_dmm.py -export-ignore

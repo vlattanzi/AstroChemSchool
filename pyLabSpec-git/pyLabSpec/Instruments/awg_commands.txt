@@ -1,0 +1,16 @@
+TRAC1:DWID WPR      # set precision mode for channel 1
+TRAC1:DEF 1,480,0   # define a segment with id 1 and legth 480 samples. Initialze to sample value 0.
+TRAC1:DEF:NEW? 480  # define a segment of length 480 samples. Returns the segment id.
+
+:TRAC1:DATA 1,0,0,1,2,...,479  # Load data consiting of 480 samples as comma-separated list into previously defined segment 1 starting a sample offset 0.
+
+:TRAC1:IQIMP 1, "C:\Program Files\...\Sin.bin", BIN, IONLY, ON, ALEN
+
+:TRAC:DEL 5         # Delete a segment. Deletes segment #5
+:TRAC:DEL:ALL       # Deletes all segments
+
+:TRAC:CAT?          # Returns a comma-separated list of segment-ids that are defined and the length of each segment. No segment -> 0, 0 is returned
+
+:TRAC:SEL <segment-id>  # Returns or selects the segment which is output by the instrument
+
+:TRAC:COUN 1        # Sets or queries the segment loop count for the selected segment.

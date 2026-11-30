@@ -1,0 +1,52 @@
+CURVESTREAM?                    Start streaming of curvedata
+DATa:STARt                      First datapoint (x) of the curve
+DATa:STOP                       Last datapoint (x) of the curve
+DATa:SOUrce <wfm> [<,><wfm>]    Specifies the datasource (wfm = CH<x>, MATH<x>, REF<x>
+DATa:FRAMESTARt                 Specifies the first frame that will be transfered (FAST FRAME Mode)
+DATa:FRAMESTOP                  Specifies the last frame that will be transfered (FAST FRAME Mode)
+CH<x>:SCAle <NR3>               Vertical Scale of channel <x> in V (ex. 100E-03 sets scale to 100 mV)
+ACQuire:MODe {SAMple|PEAKdetect|HIRes|AVErage|WFMDB|ENVelope}
+HORizontal:MODE:SAMPLERate      Sets or queries the sample rate
+HORizontal:MODE:SCAle           Sets or queries the horizontal scale in seconds per division
+HORizontal:MODE:RECOrdlength    Set the record length (# of samples)
+HORizontal:ACQDURATION?         (Query Only) This query returns the timebase duration.
+HORizontal:ACQLENGTH?           (Query Only) This query returns the record length
+HORizontal:MODE {AUTO|CONStant|MANual}  AUTO selects the automatic horizontal model. Auto mode attempts to keep record length constant 
+                                             as you change the time per division setting. Record length is read only.
+                                    CONSTANT selects the constant horizontal model. Constant mode attempts to keep sample rate constant 
+                                             as you change the time per division setting. Record length is read only.
+
+
+
+FAST - Frame Commands:
+
+HORizontal:FASTframe? Returns all settings for the horizontal FastFrame commands
+HORizontal:FASTframe:COUNt Sets or queries the FastFrame frame count
+HORizontal:FASTframe:MAXFRames? Returns the maximum number of FastFrame frames which can be acquired at the current frame length
+HORizontal:FASTframe:MULtipleframes: FRAMESTart:<wfm> Sets or queries the start frame number on the specified waveform for FastFrame multiple frames
+HORizontal:FASTframe:MULtipleframes: MODe Sets or queries the mode for FastFrame multiple frames
+HORizontal:FASTframe:MULtipleframes: NUMFRames:<wfm> Sets or queries the number of frames on the specified waveform for FastFrame multiple frames
+HORizontal:FASTframe:REF:FRAme Sets or queries the FastFrame reference frame number HORizontal:FASTframe:REF:SOUrce Sets or queries the FastFrame Reference waveform source
+HORizontal:FASTframe:SELECTED:CH<x> Sets or queries the FastFrame selected frame number on the specified waveform
+HORizontal:FASTframe:SELECTED: MATH<x> Sets or queries the FastFrame selected frame number on the specified waveform
+HORizontal:FASTframe:SELECTED:REF<x> Sets or queries the FastFrame selected frame number on the specified waveform 
+HORizontal:FASTframe:SELECTED:SOUrce Sets or queries the FastFrame source waveform
+HORizontal:FASTframe:SEQuence Sets or queries the FastFrame source waveform
+HORizontal:FASTframe:SINGLEFramemath Sets or queries FastFrame single frame math
+HORizontal:FASTframe:SIXteenbit Sets or queries FastFrame sixteen bit 
+HORizontal:FASTframe:STATE Sets or queries the state of FastFrame acquisition
+HORizontal:FASTframe:SUMFrame Sets or queries the summary frame mode 
+HORizontal:FASTframe:TIMEStamp:ALL: <wfm>? Returns the frame number and time stamp for each frame between requested frames, inclusive, within the specified waveform
+HORizontal:FASTframe:TIMEStamp: BETWeen:<wfm>? Returns the relative trigger for the delta time between the specified frames, within the specified waveform
+HORizontal:FASTframe:TIMEStamp:DELTa: <wfm>? Returns the relative time between the triggers of the FastFrame Selected and the FastFrame Reference, within the specified waveform
+HORizontal:FASTframe:TIMEStamp:FRAMe: <wfm>? Returns the absolute trigger date and time for the specified frame and waveform 
+HORizontal:FASTframe:TIMEStamp:REF? Returns the absolute trigger date and time for the FastFrame specified reference waveform
+HORizontal:FASTframe:TIMEStamp: SELECTED:<wfm>? Returns the absolute trigger date and time for the FastFrame Selected, within the specified waveform
+HORizontal:FASTframe:TRACk Sets up or returns the state of FastFrame tracking 
+HORizontal:FASTframe:XZEro:ALL:CH<x>? Returns the time from the trigger to the start of the specified frames on the specified channel
+HORizontal:FASTframe:XZEro:ALL:REF<x>? Returns the time from the trigger to the start of the specified frames on the specified reference
+HORizontal:FASTframe:XZEro:FRAme: CH<x>? Returns the time from the trigger to the start of the specified frame on the specified channel
+HORizontal:FASTframe:XZEro:FRAme: REF<x>? Returns the time from the trigger to the start of the specified frame on the specified reference
+HORizontal:FASTframe:XZEro:REF? Sets or queries the time from the trigger to the trigger sample on the reference waveform
+HORizontal:FASTframe:XZEro:SELECTED: CH<x>? Sets or queries the time from the trigger to the trigger sample on the selected channel 
+HORizontal:FASTframe:XZEro:SELECTED: REF<x>? Sets or queries the time from the trigger to the trigger sample on the selected reference waveform

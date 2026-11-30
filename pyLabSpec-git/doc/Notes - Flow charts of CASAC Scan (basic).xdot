@@ -1,0 +1,67 @@
+#!dot
+digraph basicscan {
+	label="Basic Scan (CASAC)"
+
+	subgraph cluster_legend{
+		label="LEGEND"
+		rankdir=TB
+		threads [shape=Mrecord, style=filled, fillcolor=lightblue]
+		decision [shape=diamond, label="logical\ndecision"]
+		function [shape=box, label="namedFunction()", color=green]
+		process [label="general process"]
+	}
+	
+	subgraph InOut{
+		node[shape=star, style=filled]
+		start [fillcolor=green]
+		end [fillcolor=red]
+	}
+	subgraph cluster_startscan{
+		label="self.scanStart()"
+		color=green
+		rankdir=TB
+		checkinstruments [shape=box, label="self.checkInstruments()", color=green]
+		setinputs [label="set up input parameters"]
+	}
+	subgraph cluster_scanloop{
+		label="self.scanRunFreqLoop()"
+		color=green
+		rankdir=TB
+		scanloop [label="begin loop up/down\nfrequency list"]
+		if_stop [shape=diamond, label="if scan is\nstopped"]
+		setfreq [label="set current frequency"]
+		freqdelay [label="pause for step delay"]
+		readlockin [label="read from lockin"]
+		updatedata [shape=box, label="self.scanUpdateData()", color=green]
+	}
+	subgraph logic{
+		node[shape=diamond]
+	}
+	subgraph functions{
+		node[shape=box, color=green]
+		updateplot [label="self.timerScanUpdatePlot()"]
+	}
+	subgraph threads{
+		node[shape=Mrecord, style=filled, fillcolor=lightblue]
+		threadscanloop [label="{<f0> thread | <f1> name: self.scanThread\ncallback: self.scanRunFreqLoop()\ncontinuous: no}"]
+		threadupdateplot [label="{<f0> thread | <f1> name: self.timerScanUpdatePlot\ncallback: self.scanPlotUpdate()\ncontinuous: yes}"]
+	}
+	
+	start -> checkinstruments
+	start -> threadupdateplot
+	
+	checkinstruments -> setinputs
+	setinputs -> threadscanloop
+	threadscanloop -> scanloop
+	
+	scanloop -> if_stop
+	if_stop -> setfreq [label="no"]
+	if_stop -> end [label="yes"]
+	setfreq -> freqdelay
+	freqdelay -> readlockin
+	readlockin -> updatedata
+	updatedata -> scanloop
+	
+	setinputs -> threadupdateplot [label="update timer rate"]
+	threadupdateplot -> updateplot [label="every 50-500ms\n(based on length of scan)"]
+}
