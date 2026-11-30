@@ -45,7 +45,7 @@ jobs:
           
           pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyqtgraph \
             pyyaml requests packaging "setuptools<81" pyinstaller \
-            "numpy<2" "scipy<1.14"
+            "numpy<2" "scipy<1.14" matplotlib
 
       - name: Make bundled binaries executable
         if: runner.os != 'Windows'
