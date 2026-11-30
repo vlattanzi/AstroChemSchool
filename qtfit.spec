@@ -11,7 +11,7 @@
 
 import os
 import sys
-from PyInstaller.utils.hooks import collect_all
+from PyInstaller.utils.hooks import collect_data_files
 
 ROOT = os.path.abspath(SPECPATH)
 import glob
@@ -49,11 +49,11 @@ if BIN and os.path.isdir(BIN):
 else:
     print("WARNING: QTFIT_BIN_DIR not set or not found -> spfit/spcat NOT bundled")
     
-# Explicitly collect pyqtgraph and its dynamically imported modules
-pg_datas, pg_binaries, pg_hiddenimports = collect_all("pyqtgraph")
-
+# Collect pyqtgraph resources without importing optional modules
+pg_datas = collect_data_files("pyqtgraph")
 datas += pg_datas
-binaries = pg_binaries
+
+binaries = []
 
 hiddenimports = [
     "PyQt5.QtWebEngineWidgets",
@@ -66,7 +66,7 @@ hiddenimports = [
     "packaging",
 ]
 
-hiddenimports += pg_hiddenimports
+# hiddenimports += pg_hiddenimports
 
 icon = os.path.join(GUI, "resources", "linespec.ico")
 icon = icon if (sys.platform == "win32" and os.path.exists(icon)) else None
