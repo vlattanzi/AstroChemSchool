@@ -7,7 +7,7 @@
 #
 # Optional: set QTFIT_BIN_DIR to a folder containing the spfit/spcat binaries
 # for the current OS; they get bundled into <app>/bin and added to PATH at
-# startup by packaging/rthook_path.py.
+# startup by a runtime hook that this spec writes itself.
 
 import os
 import sys
@@ -52,6 +52,7 @@ hiddenimports = [
     "PyQt5.QtWebEngineWidgets",
     "PyQt5.QtWebEngineCore",
     "PyQt5.uic",
+    "PyQt5.sip",
     "scipy.odr",
     "yaml",
     "requests",
@@ -61,6 +62,21 @@ hiddenimports = [
 icon = os.path.join(GUI, "resources", "linespec.ico")
 icon = icon if (sys.platform == "win32" and os.path.exists(icon)) else None
 
+# runtime hook: add the bundled spfit/spcat folder to PATH. Written here at
+# build time so no separate file has to exist in the repo.
+HOOK_CODE = """import os, sys
+_base = getattr(sys, "_MEIPASS", None)
+if _base:
+    _bin = os.path.join(_base, "bin")
+    if os.path.isdir(_bin):
+        os.environ["PATH"] = _bin + os.pathsep + os.environ.get("PATH", "")
+"""
+_hook_dir = os.path.join(ROOT, "build_hooks")
+os.makedirs(_hook_dir, exist_ok=True)
+RTHOOK = os.path.join(_hook_dir, "rthook_path.py")
+with open(RTHOOK, "w") as _fh:
+    _fh.write(HOOK_CODE)
+
 a = Analysis(
     [os.path.join(GUI, "qtfit.py")],
     pathex=[GUI, PKG],
@@ -68,7 +84,7 @@ a = Analysis(
     datas=datas,
     hiddenimports=hiddenimports,
     hookspath=[],
-    runtime_hooks=[os.path.join(ROOT, "packaging", "rthook_path.py")],
+    runtime_hooks=[RTHOOK],
     excludes=["tkinter", "PyQt4", "PySide2", "PySide6", "PyQt6", "IPython", "pytest"],
     noarchive=False,
 )
