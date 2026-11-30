@@ -43,7 +43,8 @@ jobs:
           REQ=$(find pyLabSpec-git -path "*GUIs/requirements.txt" | head -n 1)
           if [ -n "$REQ" ]; then pip install -r "$REQ"; else echo "no requirements.txt found"; fi
           pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyyaml requests packaging \
-                      "setuptools<81" pyinstaller
+                      "setuptools<81" pyinstaller \
+                      "numpy<2" "scipy<1.14"
 
       - name: Make bundled binaries executable
         if: runner.os != 'Windows'
