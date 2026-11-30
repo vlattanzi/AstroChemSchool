@@ -42,7 +42,7 @@ jobs:
           python -m pip install --upgrade pip
           REQ=$(find pyLabSpec-git -path "*GUIs/requirements.txt" | head -n 1)
           if [ -n "$REQ" ]; then pip install -r "$REQ"; else echo "no requirements.txt found"; fi
-          pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyqtgraph \
+          pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyqtgraph matplotlib \
             pyyaml requests packaging "setuptools<81" pyinstaller \
             "numpy<2" "scipy<1.14"
 
@@ -53,6 +53,7 @@ jobs:
       - name: Build
         env:
           QTFIT_BIN_DIR: ${{ github.workspace }}/${{ matrix.bins }}
+          QT_QPA_PLATFORM: offscreen
         run: pyinstaller qtfit.spec --noconfirm
 
       - name: Smoke test (Linux)
