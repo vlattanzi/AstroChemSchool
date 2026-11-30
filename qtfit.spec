@@ -88,7 +88,7 @@ with open(RTHOOK, "w") as _fh:
 
 a = Analysis(
     [os.path.join(GUI, "qtfit.py")],
-    pathex=[GUI, PKG],
+    pathex=[GUI, PKG, os.path.join(PKG, "Spectrum")],
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
