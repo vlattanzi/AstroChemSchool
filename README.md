@@ -1,7 +1,7 @@
 # AstroChemSchool
 # QtFit: quick start
 
-QtFit is our line-analysis software for the lab tutorial. **Nothing needs to be installed**: just download the version for your computer and run it. **SPFIT** and **SPCAT** are separate programs, and the executables are also provided, see the section below.
+QtFit is our line-analysis software for the lab tutorial. **Nothing needs to be installed**: just download the version for your computer and run it. **SPFIT** and **SPCAT** are also provided, see the section below.
 
 ## 1. Download
 
@@ -68,6 +68,18 @@ Open a terminal in the folder that contains your input files (and copies of `spf
 `chmod +x spfit spcat`
 On macOS, if the system also refuses to open them ("cannot be verified"), run
 `xattr -d com.apple.quarantine spfit spcat`
+
+## LLWP (Loomis-Wood plots)
+
+For line assignments we also use **LLWP**, a Loomis-Wood plot program developed by Luis Bonah (University of Cologne). It is a separate program from QtFit. LLWP is free software (GNU GPL v3); the original source code is on [GitHub](https://github.com/Ltotheois/LLWP), the documentation at [llwp.astro.uni-koeln.de](https://llwp.astro.uni-koeln.de/docs.html).
+
+**Download:** on the [Releases page](https://github.com/vlattanzi/AstroChemSchool/releases), open the release whose tag starts with `llwp-v` and download the file for your system (`LLWP-windows-x64.zip`, `LLWP-macos-arm64.zip`, `LLWP-macos-intel.zip` or `LLWP-linux-x64.tar.gz`). Unpack and start it exactly like QtFit (same security steps on Windows and macOS, see above); the program inside is called `LLWP`.
+
+**Alternative (if you already have Python 3.9 or newer):** `pip install llwp`, then type `llwp` in a terminal (`asap` starts the ASAP mode).
+
+LLWP is happy to read SPFIT/SPCAT files: spectrum files, `.cat` predictions and `.lin` assignments. The authors provide a small [starting kit with OCS files](https://llwp.astro.uni-koeln.de/resources/OCS.zip) to try it out.
+
+If you use LLWP in your work, please cite: *LLWP - A new Loomis-Wood software at the example of Acetone-13C1*, J. Mol. Spectrosc. (2022), [doi:10.1016/j.jms.2022.111674](https://doi.org/10.1016/j.jms.2022.111674).
 
 ## Tips
 - **The first start can take 10-30 seconds** (the program builds a font cache). Later starts are faster.
