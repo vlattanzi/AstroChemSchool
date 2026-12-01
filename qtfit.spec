@@ -87,6 +87,14 @@ SEARCH = [GUI, PKG] + [
     and os.path.join(PKG, d) != GUI
 ]
 
+# vamdclib (VAMDC catalog browser) loads parts of itself dynamically
+try:
+    from PyInstaller.utils.hooks import collect_submodules, collect_data_files
+    hiddenimports += collect_submodules("vamdclib")
+    datas += collect_data_files("vamdclib")
+except Exception as _e:
+    print("WARNING: vamdclib not bundled:", _e)
+
 a = Analysis(
     [os.path.join(GUI, "qtfit.py")],
     pathex=SEARCH,
