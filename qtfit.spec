@@ -79,9 +79,17 @@ RTHOOK = os.path.join(_hook_dir, "rthook_path.py")
 with open(RTHOOK, "w") as _fh:
     _fh.write(HOOK_CODE)
 
+# Some modules import siblings by bare name (e.g. "import bruker_opus_filereader"
+# inside Spectrum/), so every subfolder of pyLabSpec must be on the search path.
+SEARCH = [GUI, PKG] + [
+    os.path.join(PKG, d) for d in sorted(os.listdir(PKG))
+    if os.path.isdir(os.path.join(PKG, d)) and d not in SKIP_DIRS and not d.startswith(".")
+    and os.path.join(PKG, d) != GUI
+]
+
 a = Analysis(
     [os.path.join(GUI, "qtfit.py")],
-    pathex=[GUI, PKG],
+    pathex=SEARCH,
     binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,
