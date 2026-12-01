@@ -54,6 +54,7 @@ hiddenimports = [
     "PyQt5.uic",
     "PyQt5.sip",
     "pyfftw",
+    "bruker_opus_filereader",
     "scipy.odr",
     "yaml",
     "requests",
