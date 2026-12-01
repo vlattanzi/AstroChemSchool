@@ -46,7 +46,6 @@ jobs:
           pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyyaml requests packaging matplotlib \
                       "setuptools<81" pyinstaller \
                       "numpy<2" "scipy<1.14" "pyqtgraph==0.12.3" pyfftw
-          pip install bruker-opus-filereader || echo "WARNING: bruker-opus-filereader could not be installed"
           pip list
 
       - name: Make bundled binaries executable
