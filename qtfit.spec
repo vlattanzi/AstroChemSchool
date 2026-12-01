@@ -11,7 +11,6 @@
 
 import os
 import sys
-from PyInstaller.utils.hooks import collect_data_files
 
 ROOT = os.path.abspath(SPECPATH)
 import glob
@@ -48,26 +47,18 @@ if BIN and os.path.isdir(BIN):
         datas.append((os.path.join(BIN, f), "bin"))
 else:
     print("WARNING: QTFIT_BIN_DIR not set or not found -> spfit/spcat NOT bundled")
-    
-# Collect pyqtgraph resources without importing optional modules
-pg_datas = collect_data_files("pyqtgraph")
-datas += pg_datas
-
-binaries = []
 
 hiddenimports = [
     "PyQt5.QtWebEngineWidgets",
     "PyQt5.QtWebEngineCore",
     "PyQt5.uic",
     "PyQt5.sip",
+    "pyfftw",
     "scipy.odr",
     "yaml",
     "requests",
     "packaging",
-    "bruker_opus_filereader",
 ]
-
-# hiddenimports += pg_hiddenimports
 
 icon = os.path.join(GUI, "resources", "linespec.ico")
 icon = icon if (sys.platform == "win32" and os.path.exists(icon)) else None
@@ -89,8 +80,8 @@ with open(RTHOOK, "w") as _fh:
 
 a = Analysis(
     [os.path.join(GUI, "qtfit.py")],
-    pathex=[GUI, PKG, os.path.join(PKG, "Spectrum")],
-    binaries=binaries,
+    pathex=[GUI, PKG],
+    binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,
     hookspath=[],
