@@ -46,6 +46,7 @@ jobs:
           pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyyaml requests packaging matplotlib \
                       "setuptools<81" pyinstaller \
                       "numpy<2" "scipy<1.14" "pyqtgraph==0.12.3" pyfftw
+          pip install git+https://github.com/notlaast/vamdclib.git
           pip list
 
       - name: Make bundled binaries executable
