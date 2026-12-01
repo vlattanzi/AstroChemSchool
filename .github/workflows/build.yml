@@ -42,10 +42,9 @@ jobs:
           python -m pip install --upgrade pip
           REQ=$(find pyLabSpec-git -path "*GUIs/requirements.txt" | head -n 1)
           if [ -n "$REQ" ]; then pip install -r "$REQ"; else echo "no requirements.txt found"; fi
-          
-          pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyqtgraph \
-            pyyaml requests packaging "setuptools<81" pyinstaller \
-            "numpy<2" "scipy<1.14" matplotlib
+          pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyyaml requests packaging \
+                      "setuptools<81" pyinstaller \
+                      "numpy<2" "scipy<1.14" "pyqtgraph==0.12.3" pyfftw
 
       - name: Make bundled binaries executable
         if: runner.os != 'Windows'
@@ -54,10 +53,7 @@ jobs:
       - name: Build
         env:
           QTFIT_BIN_DIR: ${{ github.workspace }}/${{ matrix.bins }}
-          QT_QPA_PLATFORM: offscreen
-        run: pyinstaller qtfit.spec --noconfirm  
-
-
+        run: pyinstaller qtfit.spec --noconfirm
 
       - name: Smoke test (Linux)
         if: runner.os == 'Linux'
