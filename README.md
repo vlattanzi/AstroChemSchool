@@ -1,7 +1,7 @@
 # AstroChemSchool
 # QtFit: quick start
 
-QtFit is our line-analysis software for the lab tutorial. **Nothing needs to be installed**: just download the version for your computer and run it. SPFIT and SPCAT are included.
+QtFit is our line-analysis software for the lab tutorial. **Nothing needs to be installed**: just download the version for your computer and run it. **SPFIT** and **SPCAT** are included.
 
 ## 1. Download
 
