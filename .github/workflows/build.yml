@@ -42,7 +42,7 @@ jobs:
           python -m pip install --upgrade pip
           REQ=$(find pyLabSpec-git -path "*GUIs/requirements.txt" | head -n 1)
           if [ -n "$REQ" ]; then pip install -r "$REQ"; else echo "no requirements.txt found"; fi
-          pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyyaml requests packaging \
+          pip install "PyQt5==5.15.*" "PyQtWebEngine==5.15.*" pyyaml requests packaging matplotlib \
                       "setuptools<81" pyinstaller \
                       "numpy<2" "scipy<1.14" "pyqtgraph==0.12.3" pyfftw
 
