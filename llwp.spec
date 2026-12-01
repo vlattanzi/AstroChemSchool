@@ -58,6 +58,7 @@ a = Analysis(
     binaries=[],
     datas=datas,
     hiddenimports=hiddenimports,
+    runtime_hooks=[os.path.join(ROOT, "rthook_llwp_geometry.py")],
     excludes=["PyQt5", "PySide2", "PySide6", "tkinter", "IPython", "pytest"],
     noarchive=False,
 )
