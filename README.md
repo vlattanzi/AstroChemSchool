@@ -1,7 +1,7 @@
 # AstroChemSchool
 # QtFit: quick start
 
-QtFit is our line-analysis software for the lab tutorial. **Nothing needs to be installed**: just download the version for your computer and run it. (**SPFIT** and **SPCAT** are separate programs, and the executables are also provided, see the section below.)
+QtFit is our line-analysis software for the lab tutorial. **Nothing needs to be installed**: just download the version for your computer and run it. **SPFIT** and **SPCAT** are separate programs, and the executables are also provided, see the section below.
 
 ## 1. Download
 
@@ -37,7 +37,7 @@ tar -xzf QtFit-linux-x64.tar.gz
 ```
 If it does not start, run `chmod +x QtFit/QtFit` first.
 
-## SPFIT and SPCAT (separate programs)
+## SPFIT and SPCAT 
 
 For the tutorial we also use **SPFIT** (line fitting) and **SPCAT** (catalog prediction). They are standalone command-line programs that you run **alongside QtFit**, not inside it.
 
