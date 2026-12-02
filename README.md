@@ -12,7 +12,7 @@ Go to the [**Releases page**](https://github.com/vlattanzi/AstroChemSchool/relea
 | Windows 10/11 | `QtFit-windows-x64.zip` |
 | macOS, Apple Silicon (M1/M2/M3/M4) | `QtFit-macos-arm64.zip` |
 | macOS, Intel | `QtFit-macos-intel.zip` |
-| macOS, Intel (older OS, Monterey tested) | `QtFit-macos-intel-monterey.zip` |
+| macOS, Intel older OS (Monterey tested) | `QtFit-macos-intel-monterey.zip` |
 | Linux (x86-64) | `QtFit-linux-x64.tar.gz` |
 
 Not sure which Mac you have? Apple menu > **About This Mac**. "Chip: Apple M..." means Apple Silicon; "Processor: Intel..." means Intel.
