@@ -141,6 +141,12 @@ for p in (os.path.dirname(os.path.realpath(__file__)),
 if ui_path == "":
     raise IOError("could not identify the *.ui files")
 
+log.info("SpecLoadDialog.ui exists: %s",
+         os.path.isfile(os.path.join(ui_path, 'SpecLoadDialog.ui')))
+log.info("SpecLoadDialog.ui size: %s",
+         os.path.getsize(os.path.join(ui_path, 'SpecLoadDialog.ui'))
+         if os.path.isfile(os.path.join(ui_path, 'SpecLoadDialog.ui')) else "MISSING")
+
 Ui_LoadDialog, QDialog = loadUiType(os.path.join(ui_path, 'SpecLoadDialog.ui'))
 class SpecLoadDialog(QDialog, Ui_LoadDialog):
     """
