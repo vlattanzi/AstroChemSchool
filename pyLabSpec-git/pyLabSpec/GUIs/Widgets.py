@@ -62,7 +62,7 @@ if "PySide6" in sys.modules:
     from PySide6.QtUiTools import loadUiType as _pyside6_loadUiType
 
     def loadUiType(uifile):
-        return _pyside6_loadUiType(uifile)
+        return _pyside6_loadUiType(uifile, path_search=True)
 else:
     from pyqtgraph.Qt import uic
     loadUiType = uic.loadUiType

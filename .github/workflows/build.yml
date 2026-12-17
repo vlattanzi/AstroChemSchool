@@ -91,6 +91,32 @@ jobs:
           QTFIT_BIN_DIR: ${{ github.workspace }}/${{ matrix.bins }}
         run: pyinstaller qtfit.spec --noconfirm
 
+      - name: Test UI compilation (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $uiDir = "dist/QtFit/_internal"
+
+          foreach ($name in @("HeaderViewer.ui", "SpecLoadDialog.ui")) {
+            $ui = Join-Path $uiDir $name
+            $output = Join-Path $env:RUNNER_TEMP "$name.py"
+
+            if (-not (Test-Path $ui)) {
+              throw "UI file not found: $ui"
+            }
+
+            Write-Host "Testing $ui"
+
+            & pyside6-uic.exe "$ui" -o "$output"
+
+            if ($LASTEXITCODE -ne 0) {
+              throw "UI compilation failed: $name"
+            }
+
+            Write-Host "Successfully compiled $name"
+          }
+
+
       - name: Smoke test (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
