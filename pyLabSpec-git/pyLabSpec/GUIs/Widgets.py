@@ -52,8 +52,17 @@ from pyqtgraph.Qt import QtGui, QtCore
 from pyqtgraph.Qt import QtWidgets
 from pyqtgraph import getConfigOption
 
+# if "PySide6" in sys.modules:
+#     from PySide6.QtUiTools import loadUiType
+# else:
+#     from pyqtgraph.Qt import uic
+#     loadUiType = uic.loadUiType
+
 if "PySide6" in sys.modules:
-    from PySide6.QtUiTools import loadUiType
+    from PySide6.QtUiTools import loadUiType as _pyside6_loadUiType
+
+    def loadUiType(uifile):
+        return _pyside6_loadUiType(uifile, path_search=True)
 else:
     from pyqtgraph.Qt import uic
     loadUiType = uic.loadUiType
