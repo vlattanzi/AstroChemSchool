@@ -49,11 +49,17 @@ except ImportError as e:
 from pyqtgraph.Qt import QtGui, QtCore
 from pyqtgraph.Qt import QtWidgets
 from pyqtgraph import getConfigOption
-try:
+
+if "PySide6" in sys.modules:
+    from PySide6.QtUiTools import loadUiType
+else:
     from pyqtgraph.Qt import uic
     loadUiType = uic.loadUiType
-except ImportError:
-    from PySide6.QtUiTools import loadUiType
+# try:
+#     from pyqtgraph.Qt import uic
+#     loadUiType = uic.loadUiType
+# except ImportError:
+#     from PySide6.QtUiTools import loadUiType
 if parse(pg.Qt.QtVersion) >= parse("6"):
     QtCore.pyqtSlot = QtCore.Slot
     QtCore.pyqtSignal = QtCore.Signal
