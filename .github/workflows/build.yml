@@ -58,6 +58,11 @@ jobs:
           QTFIT_BIN_DIR: ${{ github.workspace }}/${{ matrix.bins }}
         run: pyinstaller qtfit.spec --noconfirm
 
+      - name: Smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: dist/QtFit/QtFit.exe --version  
+
       - name: Smoke test (Linux)
         if: runner.os == 'Linux'
         env:
