@@ -16,6 +16,8 @@ import time
 import datetime
 from packaging.version import parse
 from functools import partial
+import shutil
+
 
 logformat = '%(asctime)s - %(name)s:%(levelname)s - %(message)s'
 logging.basicConfig(level=logging.INFO, format=logformat)
@@ -1070,6 +1072,8 @@ class DetachableTabWidget(QtWidgets.QTabWidget):
 
 
 ### pyLabSpec-related widgets.. is Dialogs a better location for this?
+log.info("uic executable: %s", shutil.which("uic"))
+log.info("pyside6-uic executable: %s", shutil.which("pyside6-uic"))
 Ui_HeaderViewer, QDialog = loadUiType(os.path.join(ui_path, 'HeaderViewer.ui'))
 
 
