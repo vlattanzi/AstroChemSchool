@@ -50,10 +50,6 @@ else:
     print("WARNING: QTFIT_BIN_DIR not set or not found -> spfit/spcat NOT bundled")
 
 hiddenimports = [
-    "PyQt5.QtWebEngineWidgets",
-    "PyQt5.QtWebEngineCore",
-    "PyQt5.uic",
-    "PyQt5.sip",
     "pyfftw",
     "bruker_opus_filereader",
     "scipy.odr",
@@ -61,6 +57,22 @@ hiddenimports = [
     "requests",
     "packaging",
 ]
+
+if sys.platform == "win32":
+    hiddenimports += [
+        "PySide6.QtWebEngineWidgets",
+        "PySide6.QtWebEngineCore",
+        "PySide6.QtUiTools",
+    ]
+else:
+    hiddenimports += [
+        "PyQt5.QtWebEngineWidgets",
+        "PyQt5.QtWebEngineCore",
+        "PyQt5.uic",
+        "PyQt5.sip",
+    ]
+
+
 
 icon = os.path.join(GUI, "resources", "linespec.ico")
 icon = icon if (sys.platform == "win32" and os.path.exists(icon)) else None
@@ -110,7 +122,9 @@ a = Analysis(
     hiddenimports=hiddenimports,
     hookspath=[],
     runtime_hooks=[RTHOOK],
-    excludes=["tkinter", "PyQt4", "PySide2", "PySide6", "PyQt6", "IPython", "pytest"],
+    excludes=[
+        "tkinter", "PyQt4", "PySide2", "PyQt6", "IPython", "pytest"
+    ] + (["PyQt5"] if sys.platform == "win32" else ["PySide6"]),
     noarchive=False,
 )
 pyz = PYZ(a.pure)

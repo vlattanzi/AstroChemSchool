@@ -80,11 +80,17 @@ import ssl
 import numpy as np
 import scipy
 from scipy import interpolate
-if sys.platform == "win32" and getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):   # i.e. if bundled from pyinstaller
-    import PyQt5
-    from PyQt5 import QtGui, QtCore
-    from PyQt5 import QtWidgets
-    from PyQt5 import uic
+
+if sys.platform == "win32" and getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
+    import PySide6
+    from PySide6 import QtGui, QtCore, QtWidgets
+    from PySide6.QtUiTools import loadUiType
+
+# if sys.platform == "win32" and getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):   # i.e. if bundled from pyinstaller
+#     import PyQt5
+#     from PyQt5 import QtGui, QtCore
+#     from PyQt5 import QtWidgets
+#     from PyQt5 import uic
 try:
     import pyqtgraph as pg
     from pyqtgraph import siScale
