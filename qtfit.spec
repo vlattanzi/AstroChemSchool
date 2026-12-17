@@ -9,6 +9,7 @@
 # for the current OS; they get bundled into <app>/bin and added to PATH at
 # startup by a runtime hook that this spec writes itself.
 
+from PyInstaller.utils.hooks import collect_delvewheel_libs_directory
 import os
 import sys
 
@@ -95,10 +96,16 @@ try:
 except Exception as _e:
     print("WARNING: vamdclib not bundled:", _e)
 
+# Explicitly collect SciPy DLL dependencies (Windows)
+scipy_datas, scipy_binaries = collect_delvewheel_libs_directory("scipy")
+
+datas += scipy_datas
+binaries = scipy_binaries
+
 a = Analysis(
     [os.path.join(GUI, "qtfit.py")],
     pathex=SEARCH,
-    binaries=[],
+    binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
     hookspath=[],
