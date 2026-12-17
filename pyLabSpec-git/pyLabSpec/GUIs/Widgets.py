@@ -55,6 +55,12 @@ if "PySide6" in sys.modules:
 else:
     from pyqtgraph.Qt import uic
     loadUiType = uic.loadUiType
+
+log.info("Qt binding: %s", getattr(pg.Qt, "QT_LIB", "unknown"))
+log.info("Qt version: %s", pg.Qt.QtVersion)
+log.info("UI loader: %s", loadUiType)
+log.info("UI loader module: %s", getattr(loadUiType, "__module__", "unknown"))
+
 # try:
 #     from pyqtgraph.Qt import uic
 #     loadUiType = uic.loadUiType
