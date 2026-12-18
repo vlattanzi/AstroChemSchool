@@ -81,7 +81,7 @@ LLWP is happy to read SPFIT/SPCAT files: spectrum files, `.cat` predictions and 
 
 If you use LLWP in your work, please cite: *LLWP - A new Loomis-Wood software at the example of Acetone-13C1*, J. Mol. Spectrosc. (2022), [doi:10.1016/j.jms.2022.111674](https://doi.org/10.1016/j.jms.2022.111674).
 
-## Tips for Qtfit:
+## Tips for QtFit:
 - **The first start can take 10-30 seconds** (the program builds a font cache). Later starts are faster.
 - Use an external mouse rather than the laptop trackpad.
 - If something does not work, start the program from a terminal (macOS: `~/Downloads/QtFit.app/Contents/MacOS/QtFit`; Linux: `./QtFit/QtFit`) and send me the text that appears, together with your operating system.
