@@ -20,9 +20,8 @@ Not sure which Mac you have? Apple menu > **About This Mac**. "Chip: Apple M..."
 ## 2. Start it
 
 ### Windows
-1. Right-click the zip > **Extract All**.
-2. Open the `QtFit` folder and double-click `QtFit.exe`.
-3. If Windows shows a blue "protected your PC" window, click **More info** > **Run anyway**.
+1. Double-click `QtFit-windows-installer.exe`.
+2. If Windows shows a blue "protected your PC" window, click **More info** > **Run anyway**.
 
 ### macOS
 1. Double-click the zip to unpack it. You get `QtFit.app`; move it to Applications or the Desktop.
